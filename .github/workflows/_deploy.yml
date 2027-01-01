@@ -29,14 +29,14 @@ jobs:
     environment: ${{ inputs.environment }}
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - uses: azure/setup-kubectl@776406bce94f63e41d621b960d78ee25c8b76ede
+      - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e
         with:
-          version: 'v1.21.14'
+          version: 'v1.38.0'
 
       - name: Set Kubernetes context
-        uses: Azure/k8s-set-context@212a19233d93f03eceaac31ae5a1d1acf650b6ef
+        uses: Azure/k8s-set-context@5f008dfddbbc9df61ba40a7aaa912c6033ba62fc
         with:
           method: service-account
           k8s-url: ${{ secrets.K8S_API_ADDR }}
@@ -44,7 +44,7 @@ jobs:
 
       - name: Apply Kubernetes manifests
         timeout-minutes: 10
-        uses: Azure/k8s-deploy@b0f33712c6b266c3ddd7e96416fcc7a7837d98dc
+        uses: Azure/k8s-deploy@bf1ec05e1d736ac4ac70bae889d3ec48c79e2213
         with:
           namespace: oliver
           manifests: |
